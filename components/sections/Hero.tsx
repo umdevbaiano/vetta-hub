@@ -119,7 +119,6 @@ export default function Hero() {
           amplitude={1.2}
           blend={0.5}
           speed={0.4}
-          height="100%"
         />
       </div>
 
