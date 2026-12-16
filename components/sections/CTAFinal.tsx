@@ -1,55 +1,62 @@
-import Image from 'next/image'
-import { WA_LINK } from '@/lib/wa'
+const CTA = 'https://wa.me/5573982330065?text=Ol%C3%A1%2C%20Vetta%21%20Quero%20agendar%20o%20diagn%C3%B3stico%20gr%C3%A1tis.%20Meu%20neg%C3%B3cio%20%C3%A9%3A'
 
 export default function CTAFinal() {
   return (
     <section
       id="contato"
-      className="section"
-      style={{ backgroundColor: '#241D59', position: 'relative', overflow: 'hidden' }}
+      style={{
+        minHeight: '80svh', background: '#000',
+        position: 'relative', overflow: 'hidden',
+        display: 'flex', alignItems: 'center',
+      }}
     >
-      {/* Background pattern — right side, low opacity, never behind text */}
+      {/* Loggo pattern full-width */}
       <div
         aria-hidden="true"
         style={{
-          position: 'absolute',
-          right: 0,
-          top: '50%',
-          transform: 'translateY(-50%)',
-          width: '40%',
-          maxWidth: 480,
-          opacity: 0.12,
-          pointerEvents: 'none',
-          userSelect: 'none',
+          position: 'absolute', inset: 0, width: '100%', height: '130%', top: '-15%',
+          backgroundImage: "url('/vetta-pattern.svg')",
+          backgroundSize: '500px', backgroundRepeat: 'repeat',
+          opacity: 0.22, pointerEvents: 'none', zIndex: 0,
         }}
-        className="parallax-pattern hidden lg:block"
+        className="parallax-slow"
+      />
+
+      {/* Símbolo remontando atrás */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute', left: '50%', top: '50%',
+          transform: 'translate(-50%,-50%)',
+          width: 'clamp(300px, 50vw, 600px)',
+          opacity: 0.08, zIndex: 1, pointerEvents: 'none',
+        }}
       >
-        <Image
-          src="/vetta-pattern.svg"
-          alt=""
-          width={480}
-          height={480}
-          style={{ width: '100%', height: 'auto' }}
-        />
+        <svg viewBox="508 336 383 328" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%' }}>
+          <path d="M891.608,460.701v34.582h-30.469c-33.591,0-65.806-13.344-89.559-37.097h0c-11.918-11.918-31.242-11.918-43.16,0h0c-23.753,23.753-55.968,37.097-89.559,37.097h-30.469v-34.582h99.864l-70.615-70.614,24.454-24.453,70.614,70.614v-99.864h34.582v99.864l70.615-70.614,24.453,24.453-70.615,70.614H891.608ZM861.139,504.717c-33.591,0-65.806,13.344-89.559,37.097h0c-11.918,11.918-31.241,11.918-43.16,0h0c-23.753-23.753-55.968-37.097-89.559-37.097h-30.469v34.582h99.864l-70.615,70.614,24.454,24.453,70.614-70.614v99.864h34.582v-99.864l70.615,70.614,24.453-24.453-70.615-70.614h99.864v-34.582H861.139Z" fill="#9C5CFC"/>
+        </svg>
       </div>
 
-      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-        <div style={{ maxWidth: 600 }}>
-          <h2 className="t-h2" style={{ marginBottom: 24 }}>
-            O que você quer parar de fazer à mão?
-          </h2>
-          <p className="t-lead" style={{ color: '#B3B1BD', marginBottom: 40 }}>
-            O diagnóstico é grátis. Chame no WhatsApp, respondemos muito rápido.
-          </p>
-          <a
-            href={WA_LINK}
-            target="_blank"
-            rel="noopener"
-            className="btn-primary"
-            style={{ width: '100%', maxWidth: 340 }}
-          >
-            Agendar diagnóstico grátis
-          </a>
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+        <div style={{ maxWidth: 600, display: 'flex', flexDirection: 'column', gap: 28 }}>
+          <div className="glass-panel r" style={{ padding: 'clamp(32px,4vw,56px)', display: 'flex', flexDirection: 'column', gap: 24 }}>
+            <h2 className="t-h2">Amanhã às 22h, quem responde?</h2>
+            <p className="t-lead" style={{ color: '#B3B1BD' }}>
+              Conte sua rotina. O diagnóstico é grátis e respondemos muito rápido.
+            </p>
+            <a
+              href={CTA}
+              target="_blank"
+              rel="noopener"
+              className="btn-primary"
+              style={{ width: '100%', height: 64, fontSize: 18, borderRadius: 16 }}
+            >
+              Agendar diagnóstico grátis
+            </a>
+            <p style={{ fontSize: 13, color: 'rgba(179,177,189,.5)', textAlign: 'center' }}>
+              Sem custo, sem compromisso.
+            </p>
+          </div>
         </div>
       </div>
     </section>

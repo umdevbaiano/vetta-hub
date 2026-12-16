@@ -1,9 +1,12 @@
 import Header from '@/components/Header'
 import Hero from '@/components/sections/Hero'
-import Problema from '@/components/sections/Problema'
-import Solucao from '@/components/sections/Solucao'
+import Cenas from '@/components/sections/Cenas'
+import QuemE from '@/components/sections/QuemE'
+import Servicos from '@/components/sections/Servicos'
+import WASim from '@/components/sections/WASim'
+import CTAInterativa from '@/components/sections/CTAInterativa'
 import ComoFunciona from '@/components/sections/ComoFunciona'
-import Seguranca from '@/components/sections/Seguranca'
+import BrandPattern from '@/components/sections/BrandPattern'
 import FAQ from '@/components/sections/FAQ'
 import CTAFinal from '@/components/sections/CTAFinal'
 import Footer from '@/components/Footer'
@@ -15,10 +18,13 @@ export default function Home() {
       <Header />
       <main id="conteudo">
         <Hero />
-        <Problema />
-        <Solucao />
+        <Cenas />
+        <QuemE />
+        <Servicos />
+        <WASim />
+        <CTAInterativa />
         <ComoFunciona />
-        <Seguranca />
+        <BrandPattern />
         <FAQ />
         <CTAFinal />
       </main>

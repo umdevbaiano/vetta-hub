@@ -1,62 +1,45 @@
-const faqs = [
-  {
-    q: 'Preciso entender de tecnologia?',
-    a: 'Não. Você explica como o seu negócio funciona e a Vetta cuida da parte técnica.',
-  },
-  {
-    q: 'A automação substitui minha equipe?',
-    a: 'A ideia é tirar a tarefa repetitiva das pessoas, para elas cuidarem do que pede atenção humana.',
-  },
-  {
-    q: 'Fico preso à Vetta?',
-    a: 'Não é essa a proposta. Você entende o que foi feito e pode operar sem a gente.',
-  },
-  {
-    q: 'Quanto custa?',
-    a: 'O diagnóstico é grátis. O valor do projeto depende do que precisa ser feito e vem na proposta.',
-  },
-  {
-    q: 'Para que tipo de empresa é?',
-    a: 'PMEs que vendem e atendem pelo WhatsApp: clínicas e estética, agências, prestadores de serviço, lojas e delivery.',
-  },
-  {
-    q: 'Atendem só em Jequié?',
-    a: 'A Vetta é de Jequié, na Bahia, e trabalha para o mercado nacional.',
-  },
+const FAQS = [
+  { q: 'O diagnóstico é pago?', a: 'Não, é grátis.' },
+  { q: 'Quanto custa o projeto?', a: 'Depende do que vamos construir. O valor vem na proposta.' },
+  { q: 'Meu cliente vai falar só com robô?', a: 'Não. O repetitivo fica automatizado e o que pede atenção vai para sua equipe.' },
+  { q: 'Preciso entender de tecnologia?', a: 'Não. Você conhece seu negócio, a parte técnica é nossa.' },
+  { q: 'Fico preso à Vetta?', a: 'Não é a proposta: tecnologia que liberta, não que cria dependência.' },
+  { q: 'Atendem fora de Jequié?', a: 'A Vetta nasceu em Jequié e trabalha para o mercado nacional.' },
 ]
 
 export default function FAQ() {
   return (
-    <section id="duvidas" className="section" style={{ backgroundColor: '#000' }}>
-      <div className="container">
-        <div
-          style={{ display: 'grid', gap: 48 }}
-          className="lg:grid-cols-[4fr_8fr] lg:gap-24"
-        >
-          <div>
-            <h2 className="t-h2">Perguntas frequentes</h2>
-          </div>
-          <div>
-            {faqs.map((item, i) => (
-              <details key={i}>
-                {i > 0 && <hr className="divider" />}
-                <summary>
-                  <span>{item.q}</span>
-                  <svg
-                    className="faq-icon"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <line x1="10" y1="3" x2="10" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                </summary>
-                <p className="faq-answer">{item.a}</p>
-              </details>
-            ))}
-            <hr className="divider" />
-          </div>
+    <section id="duvidas" className="section" style={{ background: '#241D59', position: 'relative', overflow: 'hidden' }}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute', inset: 0,
+          backgroundImage: "url('/vetta-pattern.svg')",
+          backgroundSize: '480px', backgroundRepeat: 'repeat',
+          opacity: 0.10, pointerEvents: 'none', zIndex: 0,
+        }}
+      />
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+        <div style={{ marginBottom: 56, maxWidth: 480 }}>
+          <h2 className="t-h2">Perguntas</h2>
+        </div>
+        <div style={{ maxWidth: 720, display: 'flex', flexDirection: 'column', gap: 2 }}>
+          {FAQS.map((f, i) => (
+            <details
+              key={i}
+              className="glass-card r"
+              style={{ borderRadius: 16, padding: '0 24px', transitionDelay: `${i * 60}ms` }}
+            >
+              <summary>
+                {f.q}
+                <svg className="faq-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              </summary>
+              <p className="faq-answer">{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

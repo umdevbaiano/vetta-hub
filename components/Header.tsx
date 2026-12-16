@@ -2,13 +2,15 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
-import { WA_LINK } from '@/lib/wa'
 
 const NAV_LINKS = [
-  { label: 'Solução', href: '#solucao' },
-  { label: 'Como funciona', href: '#como-funciona' },
-  { label: 'Perguntas', href: '#duvidas' },
+  { label: 'Quem é', href: '#quem-e' },
+  { label: 'O que faz', href: '#servicos' },
+  { label: 'Teste', href: '#simulador' },
+  { label: 'Como trabalha', href: '#como-funciona' },
 ]
+
+const CTA_LINK = 'https://wa.me/5573982330065?text=Ol%C3%A1%2C%20Vetta%21%20Quero%20agendar%20o%20diagn%C3%B3stico%20gr%C3%A1tis.%20Meu%20neg%C3%B3cio%20%C3%A9%3A'
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -17,16 +19,16 @@ export default function Header() {
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
-    if (menuOpen) {
-      firstMenuLinkRef.current?.focus()
+    if (menuOpen) firstMenuLinkRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setMenuOpen(false); menuBtnRef.current?.focus() }
     }
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenuOpen(false); menuBtnRef.current?.focus() } }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [menuOpen])
@@ -34,47 +36,53 @@ export default function Header() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header
-      id="header"
-      className={scrolled ? 'scrolled' : ''}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: 64,
-        zIndex: 50,
-        backgroundColor: '#000',
-        borderBottom: scrolled ? '1px solid rgba(233,233,233,.12)' : '1px solid transparent',
-        transition: 'border-color 240ms cubic-bezier(.22,1,.36,1)',
-      }}
-    >
-      <div className="container" style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <>
+      <header
+        id="header"
+        style={{
+          position: 'fixed',
+          top: 12, left: '50%', transform: 'translateX(-50%)',
+          width: 'calc(100% - 32px)', maxWidth: 1240,
+          zIndex: 100,
+          height: scrolled ? 60 : 72,
+          borderRadius: 999,
+          background: 'rgba(10,8,24,.60)',
+          backdropFilter: 'blur(20px) saturate(1.6)',
+          WebkitBackdropFilter: 'blur(20px) saturate(1.6)',
+          border: '1px solid rgba(233,233,233,.12)',
+          boxShadow: '0 1px 0 rgba(255,255,255,.10) inset',
+          transition: 'height 320ms cubic-bezier(.22,1,.36,1)',
+          display: 'flex', alignItems: 'center',
+          paddingInline: 20,
+        }}
+      >
         {/* Logo */}
-        <a href="#inicio" aria-label="Vetta, início" style={{ display: 'flex', alignItems: 'center', height: 32, flexShrink: 0 }}>
+        <a href="#inicio" aria-label="Vetta, início" style={{ display: 'flex', alignItems: 'center', marginRight: 'auto', flexShrink: 0 }}>
           <Image
-            src="/vetta-01.svg"
+            src="/vetta-logo.svg"
             alt="Vetta"
-            width={120}
-            height={28}
-            style={{ height: 28, width: 'auto' }}
+            width={175}
+            height={52}
+            style={{ height: 'clamp(36px, 4vw, 52px)', width: 'auto' }}
             priority
           />
         </a>
 
         {/* Desktop nav */}
-        <nav aria-label="Principal" style={{ alignItems: 'center', gap: 32 }} className="header-desktop">
+        <nav aria-label="Principal" className="header-desktop">
           {NAV_LINKS.map(l => (
             <a key={l.href} href={l.href} className="nav-link">{l.label}</a>
           ))}
-          <a href={WA_LINK} target="_blank" rel="noopener" className="btn-primary" style={{ height: 40, paddingInline: 20 }}>
+          <a href={CTA_LINK} target="_blank" rel="noopener" className="btn-primary"
+            style={{ height: 44, paddingInline: 24, fontSize: 15 }}>
             Diagnóstico grátis
           </a>
         </nav>
 
-        {/* Mobile: compact CTA + hamburger */}
-        <div style={{ alignItems: 'center', gap: 12 }} className="header-mobile">
-          <a href={WA_LINK} target="_blank" rel="noopener" className="btn-primary" style={{ height: 40, paddingInline: 16, fontSize: 14 }}>
+        {/* Mobile block */}
+        <div className="header-mobile">
+          <a href={CTA_LINK} target="_blank" rel="noopener" className="btn-primary"
+            style={{ height: 44, paddingInline: 16, fontSize: 14 }}>
             Diagnóstico
           </a>
           <button
@@ -83,7 +91,7 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
-            style={{ width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', color: '#E9E9E9' }}
+            style={{ width: 48, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', color: '#E9E9E9' }}
           >
             {menuOpen ? (
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -99,7 +107,7 @@ export default function Header() {
             )}
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Mobile menu panel */}
       <nav
@@ -118,7 +126,13 @@ export default function Header() {
             {l.label}
           </a>
         ))}
+        <div style={{ marginTop: 24 }}>
+          <a href={CTA_LINK} target="_blank" rel="noopener" className="btn-primary"
+            style={{ width: '100%', display: 'flex' }} onClick={closeMenu}>
+            Agendar diagnóstico grátis
+          </a>
+        </div>
       </nav>
-    </header>
+    </>
   )
 }

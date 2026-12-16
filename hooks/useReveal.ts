@@ -13,7 +13,7 @@ export function useReveal() {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('v') // Add 'v' (visible) class to '.r' (reveal) elements
+          entry.target.classList.add('in') // visible
           // Optional: stop observing once revealed if you only want it to happen once
           // observer.unobserve(entry.target)
         }

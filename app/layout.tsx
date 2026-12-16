@@ -17,8 +17,8 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Vetta | Automação para atendimento no WhatsApp',
-  description: 'A Vetta automatiza atendimento, follow-up e tarefas repetitivas da sua empresa. Diagnóstico grátis pelo WhatsApp.',
+  title: 'Vetta | Automação para quem atende no WhatsApp',
+  description: 'De Jequié, na Bahia: automação, segurança e infraestrutura para PMEs que vendem pelo WhatsApp. Diagnóstico grátis.',
   keywords: 'automação whatsapp, atendimento automático, follow-up, PME, Jequié, Bahia',
   openGraph: {
     title: 'Vetta | Automação para atendimento no WhatsApp',
@@ -34,13 +34,17 @@ export const viewport: Viewport = {
   themeColor: '#000000',
 }
 
+import RevealProvider from '@/components/RevealProvider'
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${sora.variable} ${dmSans.variable}`}>
       <head>
         <meta name="color-scheme" content="dark" />
       </head>
-      <body>{children}</body>
+      <body>
+        <RevealProvider>{children}</RevealProvider>
+      </body>
     </html>
   )
 }
