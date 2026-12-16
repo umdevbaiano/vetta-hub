@@ -142,20 +142,6 @@ export default function Hero() {
           className="lg:grid-cols-[6fr_5fr] lg:gap-20">
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-            <div>
-              <span style={{
-                display: 'inline-flex', alignItems: 'center', gap: 8,
-                height: 32, paddingInline: 14, borderRadius: 999,
-                background: 'rgba(255,255,255,.08)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
-                border: '1px solid rgba(233,233,233,.18)',
-                color: '#E9E9E9', fontSize: 12, fontWeight: 600,
-                letterSpacing: '0.08em', textTransform: 'uppercase',
-              }}>
-                <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#F5C542', flexShrink: 0 }} />
-                Vetta · tecnologia feita em Jequié, Bahia
-              </span>
-            </div>
-
             <h1 className="t-display">
               <span style={{ display: 'block' }}>
                 {H1_L1.map((w, i) => (

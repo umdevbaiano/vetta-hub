@@ -1,4 +1,5 @@
 import Header from '@/components/Header'
+import ScrollBackground from '@/components/ScrollBackground'
 import Hero from '@/components/sections/Hero'
 import Cenas from '@/components/sections/Cenas'
 import QuemE from '@/components/sections/QuemE'
@@ -15,6 +16,7 @@ import Footer from '@/components/Footer'
 export default function Home() {
   return (
     <>
+      <ScrollBackground />
       <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
       <Header />
       <main id="conteudo">
