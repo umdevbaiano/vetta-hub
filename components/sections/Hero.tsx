@@ -1,100 +1,81 @@
 import Image from 'next/image'
+import { WA_LINK } from '@/lib/wa'
 
 export default function Hero() {
   return (
-    <section id="hero" style={{
-      position: 'relative',
-      minHeight: '100vh',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      overflow: 'hidden',
-      background: '#06041A',
-    }}>
-      {/* Video background */}
-      <video
-        autoPlay muted loop playsInline preload="none" aria-hidden="true"
-        style={{
-          position: 'absolute', inset: 0, width: '100%', height: '100%',
-          objectFit: 'cover', opacity: 0.15,
-        }}
-      >
-        <source src="https://videos.pexels.com/video-files/3129957/3129957-uhd_2560_1440_25fps.mp4" type="video/mp4" />
-      </video>
+    <section
+      id="inicio"
+      style={{
+        backgroundColor: '#000',
+        paddingTop: 'calc(64px + 96px)',
+        paddingBottom: 96,
+      }}
+    >
+      <div className="container">
+        <div
+          style={{ display: 'grid', gap: 64, alignItems: 'center' }}
+          className="lg:grid-cols-[7fr_5fr] lg:gap-12 lg:pt-16"
+        >
+          {/* Text */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+            <h1 className="t-display title-reveal">
+              <span>Sua operação rodando</span>
+              <span>sob seu controle</span>
+            </h1>
+            <p className="t-lead" style={{ color: '#B3B1BD', maxWidth: '56ch' }}>
+              Automação de atendimento, follow-up e tarefas repetitivas para sua empresa parar de depender de você em tudo.
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}>
+              <a
+                href={WA_LINK}
+                target="_blank"
+                rel="noopener"
+                className="btn-primary"
+                style={{ width: '100%', maxWidth: 340 }}
+              >
+                Agendar diagnóstico grátis
+              </a>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <a href="#como-funciona" className="link-text" style={{ fontSize: 15 }}>
+                  Como funciona
+                </a>
+                <span style={{ color: 'rgba(179,177,189,.4)', fontSize: 13 }}>·</span>
+                <span style={{ color: '#B3B1BD', fontSize: 14 }}>
+                  Diagnóstico grátis. Respondemos muito rápido.
+                </span>
+              </div>
+            </div>
+          </div>
 
-      {/* Overlay */}
-      <div style={{
-        position: 'absolute', inset: 0,
-        background: 'radial-gradient(ellipse 60% 60% at 50% 40%, rgba(124,58,237,0.2) 0%, transparent 70%), linear-gradient(to bottom, rgba(6,4,26,0.3) 0%, #06041A 100%)',
-      }} />
-
-      {/* Content */}
-      <div style={{
-        position: 'relative', zIndex: 10, textAlign: 'center',
-        padding: '0 24px', maxWidth: '1100px', margin: '0 auto',
-      }}>
-        <p style={{
-          fontFamily: "var(--font-mono, 'JetBrains Mono', monospace)",
-          fontSize: '11px', letterSpacing: '0.25em', textTransform: 'uppercase',
-          color: '#D946EF', marginBottom: '32px',
-        }}>
-          Ecossistema Tech Completo
-        </p>
-
-        <h1 className="hero-title" style={{
-          fontFamily: "var(--font-display, 'Syncopate', sans-serif)",
-          fontWeight: 700, lineHeight: 1.05, letterSpacing: '0.06em',
-          fontSize: 'clamp(42px, 8vw, 96px)', color: '#FAF9FF',
-          marginBottom: '24px',
-        }}>
-          DO SITE AO<br />
-          <span style={{
-            background: 'linear-gradient(to right, #A78BFA, #D946EF)',
-            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-          }}>SERVIDOR,</span><br />
-          TUDO JUNTO.
-        </h1>
-
-        <p style={{
-          fontFamily: "var(--font-body, 'Exo 2', sans-serif)",
-          fontWeight: 300, fontSize: '18px', color: '#9488C5',
-          maxWidth: '520px', margin: '0 auto 48px', lineHeight: 1.7,
-        }}>
-          A Vetta é o parceiro técnico que sua empresa precisa para crescer sem travar.
-        </p>
-
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'center' }}>
-          <a href="https://wa.me/5573982330065" target="_blank" rel="noopener noreferrer" style={{
-            display: 'inline-block', padding: '14px 32px',
-            background: '#7C3AED', color: '#FAF9FF',
-            fontFamily: "var(--font-body, 'Exo 2', sans-serif)", fontSize: '15px', fontWeight: 600,
-            borderRadius: '8px', textDecoration: 'none',
-            transition: 'background .2s, transform .15s',
-          }}>
-            Agendar diagnóstico gratuito
-          </a>
-          <a href="#servicos" style={{
-            display: 'inline-flex', alignItems: 'center', gap: '6px',
-            padding: '14px 32px', color: '#A78BFA',
-            fontFamily: "var(--font-body, 'Exo 2', sans-serif)", fontSize: '15px', fontWeight: 600,
-            textDecoration: 'none', transition: 'color .2s',
-          }}>
-            Ver soluções <span>→</span>
-          </a>
+          {/* Symbol — split in two halves for assembly animation */}
+          <div
+            aria-hidden="true"
+            style={{ display: 'flex', justifyContent: 'center' }}
+          >
+            <div style={{ width: '100%', maxWidth: 200, position: 'relative' }} className="lg:max-w-[380px]">
+              <div className="sym-top" style={{ overflow: 'hidden' }}>
+                <Image
+                  src="/vetta-04.svg"
+                  alt="Vetta"
+                  width={380}
+                  height={253}
+                  priority
+                  style={{ width: '100%', height: 'auto', clipPath: 'inset(0 0 50% 0)', display: 'block' }}
+                />
+              </div>
+              <div className="sym-bot" style={{ overflow: 'hidden', marginTop: -1 }}>
+                <Image
+                  src="/vetta-04.svg"
+                  alt=""
+                  width={380}
+                  height={253}
+                  aria-hidden="true"
+                  style={{ width: '100%', height: 'auto', clipPath: 'inset(50% 0 0 0)', display: 'block' }}
+                />
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div style={{
-        position: 'absolute', bottom: '32px', left: '50%', transform: 'translateX(-50%)',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
-      }}>
-        <div style={{
-          width: '1px', height: '32px',
-          background: 'linear-gradient(to bottom, transparent, #5B5080)',
-          animation: 'bounce 2s infinite',
-        }} />
       </div>
     </section>
   )

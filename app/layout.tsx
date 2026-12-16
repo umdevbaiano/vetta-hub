@@ -1,56 +1,46 @@
-import type { Metadata } from 'next'
-import { Syncopate, Exo_2, JetBrains_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Sora, DM_Sans } from 'next/font/google'
 import './globals.css'
 
-const syncopate = Syncopate({
+const sora = Sora({
   subsets: ['latin'],
-  weight: ['400', '700'],
+  weight: ['500'],
   variable: '--font-display',
   display: 'swap',
 })
 
-const exo2 = Exo_2({
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '600'],
   variable: '--font-body',
   display: 'swap',
 })
 
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-mono',
-  display: 'swap',
-})
-
-import CustomCursor from '@/components/CustomCursor'
-import WhatsAppButton from '@/components/WhatsAppButton'
-import RevealProvider from '@/components/RevealProvider'
-
 export const metadata: Metadata = {
-  title: 'Vetta Hub — Ecossistema Tech Completo',
-  description: 'Do site ao servidor, tudo junto. A Vetta é o parceiro técnico que sua empresa precisa para crescer sem travar.',
-  keywords: 'desenvolvimento web, software sob medida, infraestrutura, NOC, consultoria tech, Jequié, Bahia',
+  title: 'Vetta | Automação para atendimento no WhatsApp',
+  description: 'A Vetta automatiza atendimento, follow-up e tarefas repetitivas da sua empresa. Diagnóstico grátis pelo WhatsApp.',
+  keywords: 'automação whatsapp, atendimento automático, follow-up, PME, Jequié, Bahia',
   openGraph: {
-    title: 'Vetta Hub — Ecossistema Tech Completo',
-    description: 'Sites, sistemas, infraestrutura e estratégia — em um único lugar.',
+    title: 'Vetta | Automação para atendimento no WhatsApp',
+    description: 'A Vetta automatiza atendimento, follow-up e tarefas repetitivas da sua empresa. Diagnóstico grátis pelo WhatsApp.',
     url: 'https://vettahub.com.br',
-    siteName: 'Vetta Hub',
+    siteName: 'Vetta',
     locale: 'pt_BR',
     type: 'website',
   },
 }
 
+export const viewport: Viewport = {
+  themeColor: '#000000',
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${syncopate.variable} ${exo2.variable} ${jetbrains.variable}`}>
-      <body>
-        <CustomCursor />
-        <RevealProvider>
-          {children}
-        </RevealProvider>
-        <WhatsAppButton />
-      </body>
+    <html lang="pt-BR" className={`${sora.variable} ${dmSans.variable}`}>
+      <head>
+        <meta name="color-scheme" content="dark" />
+      </head>
+      <body>{children}</body>
     </html>
   )
 }
