@@ -159,12 +159,12 @@ export default function Hero() {
             <h1 className="t-display">
               <span style={{ display: 'block' }}>
                 {H1_L1.map((w, i) => (
-                  <span key={i} className="blur-word" style={{ animationDelay: `${i * 90}ms` }}>{w}{' '}</span>
+                  <span key={i} className="blur-word" style={{ animationDelay: `${i * 90}ms` }}>{w}</span>
                 ))}
               </span>
               <span style={{ display: 'block' }}>
                 {H1_L2.map((w, i) => (
-                  <span key={i} className="blur-word" style={{ animationDelay: `${(H1_L1.length + i) * 90}ms` }}>{w}{' '}</span>
+                  <span key={i} className="blur-word" style={{ animationDelay: `${(H1_L1.length + i) * 90}ms` }}>{w}</span>
                 ))}
               </span>
             </h1>

@@ -558,6 +558,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
 @media (prefers-reduced-motion: no-preference) {
   .blur-word {
     display: inline-block;
+    margin-right: 0.28em;
     animation: blur-word-in 700ms var(--ease-out) both;
   }
   @keyframes blur-word-in {
@@ -567,7 +568,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .blur-word { display: inline-block; }
+  .blur-word { display: inline-block; margin-right: 0.28em; }
 }
 
 /* ─── CTA Magnet wrapper ─────────────────────────────── */
