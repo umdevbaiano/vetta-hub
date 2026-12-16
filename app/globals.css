@@ -554,6 +554,25 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .timeline-step { opacity: .45; transition: opacity 400ms; }
 .timeline-step.active { opacity: 1; }
 
+/* ─── BlurText word-by-word (D3 hero) ───────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .blur-word {
+    display: inline-block;
+    animation: blur-word-in 700ms var(--ease-out) both;
+  }
+  @keyframes blur-word-in {
+    from { opacity: 0.1; filter: blur(14px); transform: translateY(6px); }
+    60%  { filter: blur(2px); }
+    to   { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blur-word { display: inline-block; }
+}
+
+/* ─── CTA Magnet wrapper ─────────────────────────────── */
+.cta-magnet { width: 100%; }
+
 /* ─── Stats bar ──────────────────────────────────────── */
 .stats-grid {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;

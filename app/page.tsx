@@ -4,6 +4,7 @@ import Cenas from '@/components/sections/Cenas'
 import QuemE from '@/components/sections/QuemE'
 import Servicos from '@/components/sections/Servicos'
 import WASim from '@/components/sections/WASim'
+import ParaQuem from '@/components/sections/ParaQuem'
 import CTAInterativa from '@/components/sections/CTAInterativa'
 import ComoFunciona from '@/components/sections/ComoFunciona'
 import BrandPattern from '@/components/sections/BrandPattern'
@@ -22,6 +23,7 @@ export default function Home() {
         <QuemE />
         <Servicos />
         <WASim />
+        <ParaQuem />
         <CTAInterativa />
         <ComoFunciona />
         <BrandPattern />

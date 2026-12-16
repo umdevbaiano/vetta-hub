@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Aurora from '@/components/bits/Aurora'
 
 const CTA = 'https://wa.me/5573982330065?text=Ol%C3%A1%2C%20Vetta%21%20Quero%20agendar%20o%20diagn%C3%B3stico%20gr%C3%A1tis.%20Meu%20neg%C3%B3cio%20%C3%A9%3A'
 
@@ -10,6 +11,9 @@ const MINI_MSGS = [
   { from: 'out', text: '15h ótimo!' },
   { from: 'in',  text: 'Confirmado. Envio o endereço agora. 💜' },
 ]
+
+const H1_L1 = ['O', 'WhatsApp', 'não', 'fecha']
+const H1_L2 = ['quando', 'você', 'fecha']
 
 function MiniWA() {
   const [step, setStep] = useState(0)
@@ -29,7 +33,6 @@ function MiniWA() {
       boxShadow: 'inset 0 1px 0 rgba(255,255,255,.12), 0 24px 60px rgba(0,0,0,.55)',
       width: '100%', maxWidth: 320,
     }}>
-      {/* WA header bar */}
       <div style={{ background: '#1f2c33', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 10 }}>
         <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'linear-gradient(135deg,#9C5CFC,#241D59)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }}>⚡</div>
         <div>
@@ -37,7 +40,6 @@ function MiniWA() {
           <div style={{ fontSize: 11, color: 'rgba(255,255,255,.45)' }}>{step > 0 && step < MINI_MSGS.length ? 'digitando...' : 'online'}</div>
         </div>
       </div>
-      {/* Bubbles */}
       <div style={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: 8, minHeight: 200 }}>
         {MINI_MSGS.slice(0, step).map((m, i) => (
           <div key={i} style={{
@@ -110,26 +112,24 @@ export default function Hero() {
       id="inicio"
       style={{ background: '#241D59', minHeight: '100svh', paddingTop: 72, position: 'relative', overflow: 'hidden' }}
     >
-      {/* z0: Loggo pattern */}
-      <div
-        aria-hidden="true"
-        className="parallax-slow"
-        style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: "url('/vetta-pattern.svg')",
-          backgroundSize: '480px', backgroundRepeat: 'repeat',
-          opacity: 0.18, zIndex: 0, pointerEvents: 'none',
-        }}
-      />
+      {/* Aurora background */}
+      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}>
+        <Aurora
+          colorStops={['#241D59', '#9C5CFC', '#241D59']}
+          amplitude={1.2}
+          blend={0.5}
+          speed={0.4}
+          height="100%"
+        />
+      </div>
 
-      {/* z1: Símbolo grande atrás */}
+      {/* Vetta symbol behind */}
       <div
         aria-hidden="true"
-        className="parallax-fast"
         style={{
           position: 'absolute', right: '-6%', top: '50%', transform: 'translateY(-50%)',
           width: 'clamp(240px, 44vw, 580px)',
-          zIndex: 1, opacity: 0.15, pointerEvents: 'none',
+          zIndex: 1, opacity: 0.12, pointerEvents: 'none',
         }}
       >
         <svg viewBox="508 336 383 328" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', height: 'auto' }}>
@@ -137,12 +137,11 @@ export default function Hero() {
         </svg>
       </div>
 
-      {/* z2: Conteúdo */}
+      {/* Content */}
       <div className="container" style={{ position: 'relative', zIndex: 2, paddingBlock: 'clamp(48px,8vw,96px)', display: 'flex', alignItems: 'center', minHeight: 'calc(100svh - 72px)' }}>
         <div style={{ display: 'grid', gap: 48, alignItems: 'center', width: '100%' }}
           className="lg:grid-cols-[6fr_5fr] lg:gap-20">
 
-          {/* Text */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
             <div>
               <span style={{
@@ -158,8 +157,17 @@ export default function Hero() {
               </span>
             </div>
 
-            <h1 className="t-display title-reveal">
-              O WhatsApp não fecha<br />quando você fecha
+            <h1 className="t-display">
+              <span style={{ display: 'block' }}>
+                {H1_L1.map((w, i) => (
+                  <span key={i} className="blur-word" style={{ animationDelay: `${i * 90}ms` }}>{w}{' '}</span>
+                ))}
+              </span>
+              <span style={{ display: 'block' }}>
+                {H1_L2.map((w, i) => (
+                  <span key={i} className="blur-word" style={{ animationDelay: `${(H1_L1.length + i) * 90}ms` }}>{w}{' '}</span>
+                ))}
+              </span>
             </h1>
 
             <p className="t-lead" style={{ color: 'rgba(233,233,233,.75)', maxWidth: '50ch' }}>
@@ -179,7 +187,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right: live WA mini (inspiração #3) */}
           <div
             ref={tiltRef}
             style={{
@@ -188,7 +195,6 @@ export default function Hero() {
             }}
           >
             <MiniWA />
-            {/* Yellow accent strip */}
             <div style={{ display: 'flex', gap: 6, opacity: 0.7 }}>
               <div style={{ width: 32, height: 2, background: '#F5C542', borderRadius: 999 }} />
               <div style={{ width: 16, height: 2, background: '#F5C542', borderRadius: 999 }} />
@@ -198,7 +204,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll cue */}
       <div aria-hidden="true" style={{ position: 'absolute', bottom: 28, left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, opacity: 0.5, zIndex: 2 }}>
         <span style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#B3B1BD' }}>Role para conhecer</span>
         <svg width="14" height="22" viewBox="0 0 14 22" fill="none">

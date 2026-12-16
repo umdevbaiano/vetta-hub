@@ -9,17 +9,8 @@ const FAQS = [
 
 export default function FAQ() {
   return (
-    <section id="duvidas" className="section" style={{ background: '#241D59', position: 'relative', overflow: 'hidden' }}>
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: "url('/vetta-pattern.svg')",
-          backgroundSize: '480px', backgroundRepeat: 'repeat',
-          opacity: 0.10, pointerEvents: 'none', zIndex: 0,
-        }}
-      />
-      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+    <section id="duvidas" className="section" style={{ background: '#241D59' }}>
+      <div className="container">
         <div style={{ marginBottom: 56, maxWidth: 480 }}>
           <h2 className="t-h2">Perguntas</h2>
         </div>

@@ -1,3 +1,8 @@
+'use client'
+
+import ElectricBorder from '@/components/bits/ElectricBorder'
+import Magnet from '@/components/bits/Magnet'
+
 const CTA = 'https://wa.me/5573982330065?text=Ol%C3%A1%2C%20Vetta%21%20Quero%20agendar%20o%20diagn%C3%B3stico%20gr%C3%A1tis.%20Meu%20neg%C3%B3cio%20%C3%A9%3A'
 
 export default function CTAFinal() {
@@ -10,18 +15,6 @@ export default function CTAFinal() {
         display: 'flex', alignItems: 'center',
       }}
     >
-      {/* Loggo pattern full-width */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute', inset: 0, width: '100%', height: '130%', top: '-15%',
-          backgroundImage: "url('/vetta-pattern.svg')",
-          backgroundSize: '500px', backgroundRepeat: 'repeat',
-          opacity: 0.22, pointerEvents: 'none', zIndex: 0,
-        }}
-        className="parallax-slow"
-      />
-
       {/* Símbolo remontando atrás */}
       <div
         aria-hidden="true"
@@ -39,24 +32,38 @@ export default function CTAFinal() {
 
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div style={{ maxWidth: 600, display: 'flex', flexDirection: 'column', gap: 28 }}>
-          <div className="glass-panel r" style={{ padding: 'clamp(32px,4vw,56px)', display: 'flex', flexDirection: 'column', gap: 24 }}>
-            <h2 className="t-h2">Quando você fechar hoje, quem responde?</h2>
-            <p className="t-lead" style={{ color: '#B3B1BD' }}>
-              Conte sua rotina. O diagnóstico é grátis e respondemos muito rápido.
-            </p>
-            <a
-              href={CTA}
-              target="_blank"
-              rel="noopener"
-              className="btn-primary"
-              style={{ width: '100%', height: 64, fontSize: 18, borderRadius: 16 }}
-            >
-              Agendar diagnóstico grátis
-            </a>
-            <p style={{ fontSize: 13, color: 'rgba(179,177,189,.5)', textAlign: 'center' }}>
-              Sem custo, sem compromisso.
-            </p>
-          </div>
+          <ElectricBorder
+            color="#F5C542"
+            glowColor="#F5C542"
+            borderRadius={32}
+            thickness={1.2}
+            spread={0.5}
+            chaos={0.4}
+            glow={0.5}
+            intensity={0.7}
+            arcs={1}
+          >
+            <div className="glass-panel r" style={{ padding: 'clamp(32px,4vw,56px)', display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <h2 className="t-h2">Quando você fechar hoje, quem responde?</h2>
+              <p className="t-lead" style={{ color: '#B3B1BD' }}>
+                Conte sua rotina. O diagnóstico é grátis e respondemos muito rápido.
+              </p>
+              <Magnet padding={80} magnetStrength={3} wrapperClassName="cta-magnet">
+                <a
+                  href={CTA}
+                  target="_blank"
+                  rel="noopener"
+                  className="btn-primary"
+                  style={{ width: '100%', height: 64, fontSize: 18, borderRadius: 16, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                >
+                  Agendar diagnóstico grátis
+                </a>
+              </Magnet>
+              <p style={{ fontSize: 13, color: 'rgba(179,177,189,.5)', textAlign: 'center' }}>
+                Sem custo, sem compromisso.
+              </p>
+            </div>
+          </ElectricBorder>
         </div>
       </div>
     </section>
