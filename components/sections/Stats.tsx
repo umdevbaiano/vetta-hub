@@ -11,8 +11,8 @@ export default function Stats() {
   return (
     <section style={{
       padding: '80px 24px',
-      borderTop: '1px solid rgba(124,58,237,0.12)',
-      borderBottom: '1px solid rgba(124,58,237,0.12)',
+      borderTop: '1px solid rgba(245,200,66,.15)',
+      borderBottom: '1px solid rgba(245,200,66,.15)',
       background: '#06041A',
     }}>
       <div style={{

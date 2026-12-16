@@ -48,7 +48,7 @@ export default function ComoFunciona() {
                   fontFamily: 'var(--font-display)',
                   fontWeight: 500,
                   fontSize: 32,
-                  color: '#9C5CFC',
+                  color: '#F5C842',
                   lineHeight: 1,
                   flexShrink: 0,
                   width: 48,
@@ -84,7 +84,7 @@ export default function ComoFunciona() {
               style={{
                 width: '100%',
                 height: '100%',
-                backgroundColor: '#9C5CFC',
+                backgroundColor: '#F5C842',
                 transformOrigin: 'left center',
               }}
             />
@@ -101,7 +101,7 @@ export default function ComoFunciona() {
                     fontFamily: 'var(--font-display)',
                     fontWeight: 500,
                     fontSize: 48,
-                    color: '#9C5CFC',
+                    color: '#F5C842',
                     lineHeight: 1,
                     marginBottom: 20,
                   }}

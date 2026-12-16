@@ -15,6 +15,8 @@
   --color-text-muted: #B3B1BD;
   --color-on-accent: #000000;
   --color-line: rgba(233,233,233,.12);
+  --color-yellow: #F5C842;
+  --color-yellow-dim: rgba(245,200,66,.15);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
