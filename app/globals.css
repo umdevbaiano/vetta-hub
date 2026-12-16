@@ -350,3 +350,80 @@ details[open] .faq-icon { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu { transition: none; }
 }
+
+/* Header visibility — desktop nav vs mobile block */
+.header-desktop { display: none; }
+.header-mobile  { display: flex; }
+@media (min-width: 1024px) {
+  .header-desktop { display: flex; }
+  .header-mobile  { display: none; }
+}
+
+/* Hero visual right side */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 280px;
+  aspect-ratio: 1;
+  max-height: 480px;
+}
+.hero-symbol-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  z-index: 2;
+}
+@media (min-width: 1024px) {
+  .hero-symbol-wrap { max-width: 320px; }
+}
+
+/* Yellow ring pulse */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ring {
+    animation: ring-pulse 3.6s var(--ease-out) infinite;
+  }
+  .hero-ring-2 {
+    animation: ring-pulse 3.6s var(--ease-out) 1.2s infinite;
+  }
+  .hero-ring-3 {
+    animation: ring-pulse 3.6s var(--ease-out) 2.4s infinite;
+  }
+  @keyframes ring-pulse {
+    0%   { opacity: .18; transform: scale(.88); }
+    50%  { opacity: .08; transform: scale(1.06); }
+    100% { opacity: .18; transform: scale(.88); }
+  }
+
+  .hero-dot {
+    animation: dot-float 4s ease-in-out infinite;
+  }
+  .hero-dot-2 {
+    animation: dot-float 4s ease-in-out 1.4s infinite;
+  }
+  .hero-dot-3 {
+    animation: dot-float 4s ease-in-out 2.8s infinite;
+  }
+  @keyframes dot-float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  .hero-arc {
+    animation: arc-spin 18s linear infinite;
+    transform-origin: 50% 50%;
+  }
+  .hero-arc-rev {
+    animation: arc-spin-rev 24s linear infinite;
+    transform-origin: 50% 50%;
+  }
+  @keyframes arc-spin     { to { transform: rotate(360deg); } }
+  @keyframes arc-spin-rev { to { transform: rotate(-360deg); } }
+}
+/* reduced-motion: static fallback */
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring, .hero-ring-2, .hero-ring-3 { opacity: .12; }
+  .hero-arc, .hero-arc-rev { animation: none; }
+}

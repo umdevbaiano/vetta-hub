@@ -63,7 +63,7 @@ export default function Header() {
         </a>
 
         {/* Desktop nav */}
-        <nav aria-label="Principal" style={{ display: 'flex', alignItems: 'center', gap: 32 }} className="hidden lg:flex">
+        <nav aria-label="Principal" style={{ alignItems: 'center', gap: 32 }} className="header-desktop">
           {NAV_LINKS.map(l => (
             <a key={l.href} href={l.href} className="nav-link">{l.label}</a>
           ))}
@@ -73,7 +73,7 @@ export default function Header() {
         </nav>
 
         {/* Mobile: compact CTA + hamburger */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }} className="flex lg:hidden">
+        <div style={{ alignItems: 'center', gap: 12 }} className="header-mobile">
           <a href={WA_LINK} target="_blank" rel="noopener" className="btn-primary" style={{ height: 40, paddingInline: 16, fontSize: 14 }}>
             Diagnóstico
           </a>
