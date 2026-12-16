@@ -40,7 +40,7 @@ export default function CTAFinal() {
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div style={{ maxWidth: 600, display: 'flex', flexDirection: 'column', gap: 28 }}>
           <div className="glass-panel r" style={{ padding: 'clamp(32px,4vw,56px)', display: 'flex', flexDirection: 'column', gap: 24 }}>
-            <h2 className="t-h2">Amanhã às 22h, quem responde?</h2>
+            <h2 className="t-h2">Quando você fechar hoje, quem responde?</h2>
             <p className="t-lead" style={{ color: '#B3B1BD' }}>
               Conte sua rotina. O diagnóstico é grátis e respondemos muito rápido.
             </p>

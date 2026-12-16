@@ -159,8 +159,7 @@ export default function Hero() {
             </div>
 
             <h1 className="t-display title-reveal">
-              <span>São 22h e alguém</span>
-              <span>quer comprar de você</span>
+              O WhatsApp não fecha<br />quando você fecha
             </h1>
 
             <p className="t-lead" style={{ color: 'rgba(233,233,233,.75)', maxWidth: '50ch' }}>

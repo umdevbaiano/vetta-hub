@@ -18,7 +18,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: 'Vetta | Automação para quem atende no WhatsApp',
-  description: 'De Jequié, na Bahia: automação, segurança e infraestrutura para PMEs que vendem pelo WhatsApp. Diagnóstico grátis.',
+  description: 'Automação, segurança e infraestrutura para empresas que vendem pelo WhatsApp, com atendimento 24h. Diagnóstico grátis.',
   keywords: 'automação whatsapp, atendimento automático, follow-up, PME, Jequié, Bahia',
   openGraph: {
     title: 'Vetta | Automação para atendimento no WhatsApp',

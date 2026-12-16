@@ -21,20 +21,20 @@ export default function QuemE() {
             <span style={{ display: 'inline-block', marginBottom: 16, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#F5C542' }}>
               Quem é a Vetta
             </span>
-            <h2 className="t-h2">Começou numa loja de informática</h2>
+            <h2 className="t-h2">Tecnologia para a sua operação andar</h2>
           </div>
 
           <div className="glass-panel r" style={{ padding: '36px 32px', display: 'flex', flexDirection: 'column', gap: 20 }}>
             <p className="t-body" style={{ color: '#E9E9E9', lineHeight: 1.75 }}>
-              Em Jequié, um menino viu o pai cuidar de uma loja onde computador quebrado voltava a funcionar
-              e gente comum chegava a uma tecnologia que parecia grande demais. A loja fechou. A pergunta ficou:
-              e se ela tivesse virado a maior empresa de tecnologia do Brasil?
+              A Vetta é uma empresa de tecnologia de Jequié, na Bahia. Automatiza o atendimento e as tarefas
+              repetitivas de pequenas e médias empresas e cuida da segurança, da infraestrutura e das integrações
+              que sustentam essa automação.
             </p>
             <p className="t-body" style={{ color: '#B3B1BD', lineHeight: 1.75 }}>
-              A Vetta é a resposta em construção. Automação é o carro-chefe e o resto do ecossistema cresce em volta.
+              A automação é o carro-chefe. As outras frentes entram conforme o seu negócio pede.
             </p>
             <div style={{ marginTop: 8 }}>
-              <span style={{ fontSize: 13, color: '#F5C542', fontWeight: 600 }}>Jequié, Bahia · desde 2017</span>
+              <span style={{ fontSize: 13, color: '#F5C542', fontWeight: 600 }}>Jequié, Bahia</span>
             </div>
           </div>
         </div>

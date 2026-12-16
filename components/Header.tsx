@@ -63,7 +63,7 @@ export default function Header() {
             alt="Vetta"
             width={175}
             height={52}
-            style={{ height: 'clamp(36px, 4vw, 52px)', width: 'auto' }}
+            style={{ height: 'clamp(40px, 4vw, 52px)', width: 'auto' }}
             priority
           />
         </a>
